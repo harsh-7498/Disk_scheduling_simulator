@@ -1,0 +1,11 @@
+# Static site: there is nothing to compile. The build step copies the site
+# files into "public", so the publish folder exists whether Netlify reads it
+# from this file or from the project's build settings in the Netlify UI.
+[build]
+  command = "rm -rf public && mkdir -p public && cp -r index.html css js public/"
+  publish = "public"
+
+# The site has no serverless functions. Point the functions setting at the
+# Netlify default so the build no longer targets the missing "my_functions".
+[functions]
+  directory = "netlify/functions"
