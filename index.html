@@ -9,6 +9,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("disklab-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div class="app">
@@ -35,7 +44,7 @@
       <header class="topbar">
         <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
         <div class="breadcrumbs"><span class="muted">Workspace</span><span>/</span><strong id="breadcrumbTitle">Overview</strong></div>
-        <div class="topbar-right"><span class="project-status"><span class="online-dot"></span> Interactive environment</span><span class="avatar">OS</span></div>
+        <div class="topbar-right"><span class="project-status"><span class="online-dot"></span> Interactive environment</span><button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light mode" title="Toggle light/dark mode"><i data-lucide="sun"></i><span>Light</span></button><span class="avatar">OS</span></div>
       </header>
 
       <section id="home" class="page-section">

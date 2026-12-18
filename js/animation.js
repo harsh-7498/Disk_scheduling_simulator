@@ -113,9 +113,10 @@
     this.elements.track.setAttribute("aria-label", "Disk head at cylinder " + current + ", step " + head + " of " + length);
 
     if (this.elements.trajectoryCanvas && global.DiskCharts && global.DiskCharts.drawTrajectory && this.result) {
+      const activeTheme = global.document && global.document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
       global.DiskCharts.drawTrajectory(this.elements.trajectoryCanvas, this.input, this.result, {
         activeStep: head,
-        theme: "dark"
+        theme: activeTheme
       });
     }
   };

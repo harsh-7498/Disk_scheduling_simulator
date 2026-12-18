@@ -287,6 +287,32 @@
     });
   });
 
+  const themeToggle = byId("themeToggle");
+  function syncThemeUI(theme) {
+    const isLight = theme === "light";
+    document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", isLight ? "#f3f6fb" : "#090d18");
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+      themeToggle.title = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
+      themeToggle.innerHTML = '<i data-lucide="' + (isLight ? "moon" : "sun") + '"></i><span>' + (isLight ? "Dark" : "Light") + "</span>";
+    }
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const next = current === "light" ? "dark" : "light";
+      try { window.localStorage.setItem("disklab-theme", next); } catch (e) {}
+      syncThemeUI(next);
+      if (latestResults.length) renderComparison(latestResults);
+      if (currentScenario && currentResult) animation.updateAnimation();
+    });
+  }
+
+  syncThemeUI(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
   renderLearning();
   if (window.lucide) window.lucide.createIcons();
   try {

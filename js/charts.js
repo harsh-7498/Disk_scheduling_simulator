@@ -2,7 +2,7 @@
   "use strict";
 
   let chart = null;
-  const colors = {
+  const darkColors = {
     FCFS: "#a48bff",
     SSTF: "#51d9eb",
     SCAN: "#f5ad74",
@@ -10,11 +10,24 @@
     LOOK: "#f18fc9",
     "C-LOOK": "#67ddb2"
   };
+  const lightColors = {
+    FCFS: "#6d4aff",
+    SSTF: "#0284c7",
+    SCAN: "#d97706",
+    "C-SCAN": "#2563eb",
+    LOOK: "#db2777",
+    "C-LOOK": "#059669"
+  };
 
   function displayChart(results, canvas) {
     if (!global.Chart || !canvas || !results.length) return;
+    const isLight = global.document && global.document.documentElement.getAttribute("data-theme") === "light";
+    const palette = isLight ? lightColors : darkColors;
+    const bestColor = isLight ? "#059669" : "#67ddb2";
+    const tickColor = isLight ? "#475569" : "#a3afc2";
+    const gridColor = isLight ? "rgba(15,23,42,.08)" : "rgba(159,178,215,.09)";
     const best = Math.min.apply(null, results.map((result) => result.totalMovement));
-    const dataColors = results.map((result) => result.totalMovement === best ? "#67ddb2" : colors[result.name]);
+    const dataColors = results.map((result) => result.totalMovement === best ? bestColor : palette[result.name]);
     if (chart) chart.destroy();
     chart = new global.Chart(canvas, {
       type: "bar",
@@ -23,7 +36,7 @@
         datasets: [{
           label: "Total Head Movement",
           data: results.map((result) => result.totalMovement),
-          backgroundColor: dataColors.map((color) => color + "b8"),
+          backgroundColor: dataColors.map((color) => color + (isLight ? "d0" : "b8")),
           borderColor: dataColors,
           borderWidth: 1,
           borderRadius: 5,
@@ -38,11 +51,11 @@
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: "#151e30",
-            borderColor: "rgba(159,178,215,.18)",
+            backgroundColor: isLight ? "#ffffff" : "#151e30",
+            borderColor: isLight ? "rgba(15,23,42,.14)" : "rgba(159,178,215,.18)",
             borderWidth: 1,
-            titleColor: "#edf2ff",
-            bodyColor: "#b5c1d5",
+            titleColor: isLight ? "#0f172a" : "#edf2ff",
+            bodyColor: isLight ? "#334155" : "#b5c1d5",
             padding: 10,
             displayColors: false,
             callbacks: { label: (context) => context.parsed.y + " cylinders" }
@@ -52,17 +65,17 @@
           x: {
             grid: { display: false },
             border: { display: false },
-            ticks: { color: "#a3afc2", font: { family: "DM Mono", size: 10 } }
+            ticks: { color: tickColor, font: { family: "DM Mono", size: 10 } }
           },
           y: {
             beginAtZero: true,
             border: { display: false, dash: [3, 5] },
-            grid: { color: "rgba(159,178,215,.09)", drawTicks: false },
-            ticks: { color: "#a3afc2", padding: 8, precision: 0, font: { family: "DM Mono", size: 9 } },
+            grid: { color: gridColor, drawTicks: false },
+            ticks: { color: tickColor, padding: 8, precision: 0, font: { family: "DM Mono", size: 9 } },
             title: {
               display: true,
               text: "Total Cylinders Moved",
-              color: "#a3afc2",
+              color: tickColor,
               font: { family: "DM Sans", size: 10 }
             }
           }
