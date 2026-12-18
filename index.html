@@ -109,7 +109,7 @@
           </div>
 
           <div class="panel results-panel">
-            <div class="panel-heading"><h3><span class="panel-index">02</span>Performance Results</h3></div>
+            <div class="panel-heading"><h3><span class="panel-index">02</span>Performance Results</h3><button type="button" id="downloadPdfBtn" class="btn mini primary"><i data-lucide="file-down"></i> PDF Report</button></div>
             <div id="emptyResult" class="empty-result"><div class="empty-icon"><i data-lucide="chart-no-axes-column-increasing"></i></div><h3>Waiting for simulation</h3><p>Run an algorithm to see its performance.</p></div>
             <div id="result" class="hidden">
               <span class="eyebrow">TOTAL HEAD MOVEMENT</span>
@@ -135,11 +135,18 @@
           <div class="animation-controls"><button id="resetBtn" class="icon-button" title="Reset" aria-label="Reset"><i data-lucide="rotate-ccw"></i></button><button id="prevBtn" class="icon-button" title="Previous step" aria-label="Previous step"><i data-lucide="skip-back"></i></button><button id="playBtn" class="icon-button play-control" title="Play or resume" aria-label="Play or resume"><i data-lucide="play"></i></button><button id="pauseBtn" class="icon-button" title="Pause" aria-label="Pause"><i data-lucide="pause"></i></button><button id="nextBtn" class="icon-button" title="Next step" aria-label="Next step"><i data-lucide="skip-forward"></i></button></div>
           <div class="speed-control"><label for="speed"><i data-lucide="gauge"></i> Animation Speed</label><select id="speed"><option value="1500">0.5x</option><option value="850" selected>1x</option><option value="400">2x</option><option value="220">3x</option></select></div>
           <p id="animationStatus" class="muted">Run a simulation to begin animation.</p>
+          <div class="trajectory-section">
+            <div class="trajectory-header">
+              <div><span class="eyebrow">HEAD MOVEMENT GRAPH</span><h3>Seek Trajectory Diagram</h3></div>
+              <div class="trajectory-legend"><span><i class="legend-dot start-dot"></i> Start</span><span><i class="legend-dot visited-dot"></i> Request</span><span><i class="legend-dot boundary-dot"></i> Boundary</span><span><i class="legend-dot request-dot"></i> Circular Jump</span></div>
+            </div>
+            <div class="trajectory-canvas-wrap"><canvas id="trajectoryCanvas" aria-label="2D disk head seek trajectory diagram"></canvas></div>
+          </div>
         </div>
       </section>
 
       <section id="comparison" class="page-section">
-        <div class="section-title"><div><span class="eyebrow">PERFORMANCE ANALYSIS</span><h2>Algorithm Comparison</h2><p>Compare all algorithms using the same input queue.</p></div><button id="compareBtn" class="btn secondary"><i data-lucide="refresh-cw"></i> Compare All</button></div>
+        <div class="section-title"><div><span class="eyebrow">PERFORMANCE ANALYSIS</span><h2>Algorithm Comparison</h2><p>Compare all algorithms using the same input queue.</p></div><div class="comparison-actions"><button id="compareBtn" class="btn secondary"><i data-lucide="refresh-cw"></i> Compare All</button><button type="button" id="comparePdfBtn" class="btn primary"><i data-lucide="file-down"></i> Download PDF Report</button></div></div>
         <div class="analysis-strip" aria-live="polite">
           <div><span>Best result</span><strong id="comparisonBest">SSTF · 236</strong></div>
           <div><span>Worst result</span><strong id="comparisonWorst">FCFS · 640</strong></div>
@@ -192,9 +199,11 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/vendor/jspdf/jspdf.umd.min.js"></script>
   <script src="js/algorithms.js"></script>
   <script src="js/animation.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/report.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

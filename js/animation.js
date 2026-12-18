@@ -111,6 +111,13 @@
     this.elements.headMarker.style.left = (8 + (trackWidth - 16) * percent(current) / 100) + "px";
     this.elements.headMarker.setAttribute("aria-label", "Disk head at cylinder " + current);
     this.elements.track.setAttribute("aria-label", "Disk head at cylinder " + current + ", step " + head + " of " + length);
+
+    if (this.elements.trajectoryCanvas && global.DiskCharts && global.DiskCharts.drawTrajectory && this.result) {
+      global.DiskCharts.drawTrajectory(this.elements.trajectoryCanvas, this.input, this.result, {
+        activeStep: head,
+        theme: "dark"
+      });
+    }
   };
 
   DiskAnimation.prototype.nextAnimationStep = function () {

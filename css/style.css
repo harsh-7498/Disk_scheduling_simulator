@@ -154,3 +154,13 @@ footer { margin-top:40px; padding:14px 0 22px; color:#78859c; border-top:1px sol
   .team-info { padding:10px; }
   .team-info h3 { font-size:12px; }
 }
+.comparison-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.trajectory-section { margin-top:16px; padding-top:15px; border-top:1px solid var(--border); }
+.trajectory-header { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+.trajectory-header h3 { margin:3px 0 0; font:700 14px var(--display); letter-spacing:-.3px; }
+.trajectory-legend { display:flex; flex-wrap:wrap; gap:12px; color:#8190a6; font-size:9px; }
+.trajectory-legend span { display:flex; align-items:center; gap:5px; }
+.start-dot { background:var(--orange); }
+.boundary-dot { background:var(--blue); }
+.trajectory-canvas-wrap { width:100%; overflow:hidden; background:#0b111e; border:1px solid rgba(159,178,215,.14); border-radius:8px; }
+.trajectory-canvas-wrap canvas { width:100%; display:block; }

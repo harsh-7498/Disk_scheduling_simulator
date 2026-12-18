@@ -1,5 +1,8 @@
 {
   "name": "DiskLab | Disk Scheduling Simulator",
   "description": "Interactive operating systems disk scheduling simulator with animated head movements and real-time algorithm comparisons.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

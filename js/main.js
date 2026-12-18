@@ -6,11 +6,13 @@
   const form = byId("simulationForm");
   let latestResults = [];
   let currentScenario = null;
+  let currentResult = null;
   let toastTimer = null;
 
   const animation = new window.DiskAnimation({
     track: byId("diskTrack"),
     headMarker: byId("headMarker"),
+    trajectoryCanvas: byId("trajectoryCanvas"),
     current: byId("currentPosition"),
     next: byId("nextPosition"),
     status: byId("animationStatus"),
@@ -75,6 +77,7 @@
   }
 
   function selectResult(result) {
+    currentResult = result;
     byId("emptyResult").classList.add("hidden");
     byId("result").classList.remove("hidden");
     byId("totalMovement").textContent = String(result.totalMovement);
@@ -226,6 +229,26 @@
     byId("algorithm").value = "ALL";
     try { runSimulation(readInput()); }
     catch (error) { byId("error").textContent = error.message; showToast(error.message, true); }
+  });
+
+  function handleDownloadPdf() {
+    try {
+      const input = readInput();
+      runSimulation(input, true);
+      window.DiskReport.generatePDF(currentScenario, currentResult, byId("algorithm").value);
+      showToast("Full PDF report downloaded with all 6 algorithms and trajectory graphs.", false);
+    } catch (error) {
+      byId("error").textContent = error.message;
+      showToast(error.message, true);
+    }
+  }
+
+  byId("downloadPdfBtn").addEventListener("click", handleDownloadPdf);
+  byId("comparePdfBtn").addEventListener("click", handleDownloadPdf);
+  window.addEventListener("resize", () => {
+    if (currentScenario && currentResult) {
+      animation.updateAnimation();
+    }
   });
 
   function setPlayButton(isPlaying) {
